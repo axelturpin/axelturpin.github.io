@@ -62,9 +62,6 @@ export default {
         if (!this.clicked){
             this.clicked = true;
             this.clickBtn1 = true;
-            const btn = document.querySelector(".btn-1");
-            btn.style.background = "#993F00";
-            btn.style.color = 'white';
             this.détails = this.dilemme.détails;
             //On récupère l'id du setTimeout pour l'annuler si on charge une nouvelle page
             this.timeoutId = setTimeout(() => {
@@ -92,9 +89,6 @@ export default {
         if (!this.clicked){
             this.clicked = true;
             this.clickBtn2 = true;
-            const btn = document.querySelector(".btn-2");
-            btn.style.background = "#993F00";
-            btn.style.color = 'white';
             this.détails = this.dilemme.détails;
             //On récupère l'id du setTimeout pour l'annuler si on charge une nouvelle page
             this.timeoutId = setTimeout(() => {
@@ -122,9 +116,6 @@ export default {
         if (!this.clicked){
             this.clicked = true;
             this.clickBtn3 = true;
-            const btn = document.querySelector(".btn-3");
-            btn.style.background = "#993F00";
-            btn.style.color = 'white';
             this.détails = this.dilemme.détails;
             
             if(this.dilemme.bouton3 === this.dilemme.bon){
@@ -251,18 +242,6 @@ export default {
             this.clickBtn1 = false;
             this.clickBtn2 = false;
             this.clickBtn3 = false;
-            const btn1 = document.querySelector(".btn-1");
-            btn1.style.background = "#FA6700";
-            btn1.style.color = "black";
-            const btn2 = document.querySelector(".btn-2");
-            btn2.style.background = "#FA6700";
-            btn2.style.color = "black";
-            if(document.querySelector(".btn-3")){
-                const btn3 = document.querySelector(".btn-3");
-                btn3.style.background = "#FA6700";
-                btn3.style.color = "black";
-            }
-
             this.chargement();
         }
 
@@ -271,6 +250,9 @@ export default {
     },
   },
   computed(){
+    this.clickBtn1;
+    this.clickBtn2;
+    this.clickBtn3;
     this.dilemme;
     this.musiqueBloquee;
   },
@@ -388,9 +370,9 @@ export default {
     </div>
 
     <div class="center wrap">
-        <button class="btn btn-1" @click="click1">{{ dilemme.bouton1 }}</button>
-        <button class="btn btn-2" @click="click2">{{ dilemme.bouton2 }}</button>
-        <button class="btn btn-3" @click="click3" v-if="dilemme.bouton3">{{ dilemme.bouton3 }}</button>
+        <button class="btn btn-1" @click="click1" :class="{clicked: clickBtn1}">{{ dilemme.bouton1 }}</button>
+        <button class="btn btn-2" @click="click2" :class="{clicked: clickBtn2}">{{ dilemme.bouton2 }}</button>
+        <button class="btn btn-3" @click="click3" :class="{clicked: clickBtn3}" v-if="dilemme.bouton3">{{ dilemme.bouton3 }}</button>
     </div>
 
     <div class="center colonne">
@@ -422,6 +404,11 @@ export default {
 </template>
 
 <style scoped>
+
+.clicked{
+    background-color: #993F00;
+    color: white;
+}
 
 .mode:hover{
   background-color: #C400CF !important;

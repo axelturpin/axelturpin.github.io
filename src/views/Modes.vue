@@ -31,7 +31,7 @@ export default{
     <h3 class="total">étoiles: {{ étoilesTotal }}/48</h3>
     <div class="modes">
         <div class="niveaux">
-            <span class="center taille">Niveaux</span>
+            <span class="center taille">Progression</span>
             <router-link to="/facile" class="none mode">
                 Facile 
                 <img src="/img/etoile pleine.png" v-for="n in étoilesFacile" class="étoile" loading="lazy" :key="n" alt="étoile pleine">
@@ -67,7 +67,7 @@ export default{
 
         </div>
         <div class="autre">
-            <span class="center taille">Autre</span>
+            <span class="center taille">Divers</span>
             <router-link to="/classique" class="none mode">
                 Classique
                 <img src="/img/etoile pleine.png" v-for="n in étoilesClassique" class="étoile" loading="lazy" :key="n" alt="étoile pleine">

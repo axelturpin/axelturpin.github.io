@@ -81,11 +81,6 @@ const roads = [
         component: Caché
     },
     {
-        path: "/pilules",
-        name: "Pilules",
-        component: Pilules
-    },
-    {
         path: "/enfoui",
         name: "Enfoui",
         component: Enfoui
